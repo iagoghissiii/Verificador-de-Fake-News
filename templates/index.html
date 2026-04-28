@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificador de Fake News</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">VN</div>
+        <div>
+          <h1>Verificador de Fake News</h1>
+          <p class="tagline">Análise automática de notícias com Machine Learning</p>
+        </div>
+      </div>
+
+      <div id="model-badge" class="badge {% if model_ready %}badge-ok{% else %}badge-warn{% endif %}">
+        {% if model_ready %}
+          <span class="dot dot-green"></span> Modelo carregado
+        {% else %}
+          <span class="dot dot-red"></span> Execute train_model.py
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Layout principal ────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Stats -->
+      <div id="stats-bar" class="stats-bar hidden">
+        <p class="sidebar-section-label">Estatísticas</p>
+        <div class="stat-row">
+          <span class="stat-label">Analisadas</span>
+          <span class="stat-num" id="stat-total">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Reais</span>
+          <span class="stat-num green" id="stat-real">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Falsas</span>
+          <span class="stat-num red" id="stat-fake">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Confiança média</span>
+          <span class="stat-num blue" id="stat-conf">0%</span>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div id="filters" class="filters hidden">
+        <p class="sidebar-section-label">Categorias</p>
+        <button class="filter-btn active" data-cat="Todos">Todos</button>
+        <button class="filter-btn" data-cat="Tecnologia">Tecnologia</button>
+        <button class="filter-btn" data-cat="Política">Política</button>
+        <button class="filter-btn" data-cat="Saúde">Saúde</button>
+        <button class="filter-btn" data-cat="Segurança">Segurança</button>
+        <button class="filter-btn" data-cat="Guerras">Guerras</button>
+        <button class="filter-btn" data-cat="Economia">Economia</button>
+        <button class="filter-btn" data-cat="Ciência">Ciência</button>
+        <button class="filter-btn" data-cat="Esportes">Esportes</button>
+        <button class="filter-btn" data-cat="Geral">Geral</button>
+      </div>
+
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+
+      <!-- Botão buscar -->
+      <div class="fetch-bar">
+        <button id="btn-fetch" class="btn-primary" {% if not model_ready %}disabled{% endif %}>
+          Buscar Notícias Agora
+        </button>
+        <p class="fetch-hint">Notícias em tempo real de BBC, CNN, NPR, Guardian e mais</p>
+      </div>
+
+      <!-- Loading skeletons -->
+      <div id="loading" class="hidden">
+        <div class="news-grid">
+          <div class="skeleton-card" style="animation-delay:0s"></div>
+          <div class="skeleton-card" style="animation-delay:.1s"></div>
+          <div class="skeleton-card" style="animation-delay:.2s"></div>
+          <div class="skeleton-card" style="animation-delay:.3s"></div>
+          <div class="skeleton-card" style="animation-delay:.4s"></div>
+          <div class="skeleton-card" style="animation-delay:.5s"></div>
+        </div>
+      </div>
+
+      <!-- Grade de notícias -->
+      <div id="news-grid" class="news-grid"></div>
+
+      <!-- Verificação manual -->
+      <section class="manual-section">
+        <h2 class="section-title">Verificar notícia manualmente</h2>
+        <p class="section-sub">Cole o texto de uma notícia para analisar se é real ou falsa</p>
+
+        <div class="manual-inner">
+          <textarea
+            id="manual-text"
+            class="manual-textarea"
+            placeholder="Cole aqui o texto completo da notícia (título + conteúdo)..."
+            rows="6"
+          ></textarea>
+          <button id="btn-verify" class="btn-primary" {% if not model_ready %}disabled{% endif %}>
+            Analisar Notícia
+          </button>
+        </div>
+
+        <div id="verify-result" class="verify-result hidden"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>
+      Construído com <strong>Python · Flask · scikit-learn · TF-IDF</strong>
+      &nbsp;·&nbsp; Dataset: <strong>WELFake (72k artigos)</strong>
+      &nbsp;·&nbsp; Classificador: <strong>PassiveAggressiveClassifier</strong>
+    </p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
