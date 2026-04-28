@@ -1,0 +1,19 @@
+/* -- Utilities --- */
+.hidden { display: none !important; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .layout      { flex-direction: column; padding: 0 1rem; }
+  .sidebar     { width: 100%; position: static; max-height: none; flex-direction: row; flex-wrap: wrap; gap: 1rem; padding: 1rem 0 0; }
+  .stats-bar   { flex: 1; min-width: 200px; }
+  .filters     { flex: 1; min-width: 200px; }
+  .main-content { padding-top: 0; }
+}
+
+@media (max-width: 540px) {
+  .header-inner   { flex-direction: column; align-items: flex-start; }
+  .header-actions { width: 100%; justify-content: flex-end; }
+  .news-grid      { grid-template-columns: 1fr; }
+  .sidebar        { flex-direction: column; }
+}
+

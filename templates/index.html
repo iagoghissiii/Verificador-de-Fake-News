@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificador de Fake News</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">VN</div>
+        <div>
+          <h1>Verificador de Fake News</h1>
+          <p class="tagline">Análise automática de notícias com Machine Learning</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-fetch" class="btn-header" {% if not model_ready %}disabled{% endif %}>
+          Buscar Notícias
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Layout principal ────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Stats -->
+      <div id="stats-bar" class="stats-bar hidden">
+        <p class="sidebar-section-label">Estatísticas</p>
+        <div class="stat-row">
+          <span class="stat-label">Analisadas</span>
+          <span class="stat-num" id="stat-total">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Reais</span>
+          <span class="stat-num green" id="stat-real">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Falsas</span>
+          <span class="stat-num red" id="stat-fake">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Incertas</span>
+          <span class="stat-num yellow" id="stat-incerto">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Confiança média</span>
+          <span class="stat-num blue" id="stat-conf">0%</span>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div id="filters" class="filters hidden">
+        <p class="sidebar-section-label">Categorias</p>
+        <button class="filter-btn active" data-cat="Todos">Todos</button>
+        <button class="filter-btn" data-cat="Tecnologia">Tecnologia</button>
+        <button class="filter-btn" data-cat="Política">Política</button>
+        <button class="filter-btn" data-cat="Saúde">Saúde</button>
+        <button class="filter-btn" data-cat="Segurança">Segurança</button>
+        <button class="filter-btn" data-cat="Guerras">Guerras</button>
+        <button class="filter-btn" data-cat="Economia">Economia</button>
+        <button class="filter-btn" data-cat="Ciência">Ciência</button>
+        <button class="filter-btn" data-cat="Esportes">Esportes</button>
+        <button class="filter-btn" data-cat="Geral">Geral</button>
+      </div>
+
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+
+      <!-- Espaçamento superior -->
+      <div style="height: .5rem"></div>
+
+      <!-- Loading skeletons -->
+      <div id="loading" class="hidden">
+        <div class="news-grid">
+          <div class="skeleton-card" style="animation-delay:0s"></div>
+          <div class="skeleton-card" style="animation-delay:.1s"></div>
+          <div class="skeleton-card" style="animation-delay:.2s"></div>
+          <div class="skeleton-card" style="animation-delay:.3s"></div>
+          <div class="skeleton-card" style="animation-delay:.4s"></div>
+          <div class="skeleton-card" style="animation-delay:.5s"></div>
+        </div>
+      </div>
+
+      <!-- Grade de notícias -->
+      <div id="news-grid" class="news-grid"></div>
+
+
+
+    </main>
+  </div>
+
+
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
